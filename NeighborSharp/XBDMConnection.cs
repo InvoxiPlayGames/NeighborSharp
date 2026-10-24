@@ -53,6 +53,7 @@ namespace NeighborSharp
             {
                 readbyte = Stream.ReadByte();
                 if (readbyte == '\r') break;
+                if (readbyte == -1) break;
                 read += (char)readbyte;
             }
             Stream.ReadByte(); // flush \n
