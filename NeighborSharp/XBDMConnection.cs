@@ -53,8 +53,11 @@ namespace NeighborSharp
             {
                 readbyte = Stream.ReadByte();
                 if (readbyte == '\r') break;
-                if (readbyte == -1) break;
                 read += (char)readbyte;
+                if (read.Length > 4000)
+                {
+                    throw new Exception("Line too long");
+                }
             }
             Stream.ReadByte(); // flush \n
             return read;
